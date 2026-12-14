@@ -89,7 +89,9 @@ function loadDoc( doc ) {
 		url: doc,
 		dataType: "text",
 		success: function( data ) {
-			var match = data ? data.match( /<body[^>]*>[\s\n]*(<div id="content">[\s\S]*<\/div>)[\s\n]*<\/body>/ ) : null;
+			// The web host's CDN may add a script before </body> when a browser
+			// asks for the page, so scripts and comments are allowed there.
+			var match = data ? data.match( /<body[^>]*>\s*(<div id="content">[\s\S]*<\/div>)(?:\s|<script\b[^>]*>[\s\S]*?<\/script>|<!--[\s\S]*?-->)*<\/body>/ ) : null;
 			if ( !match ) {
 				// An unexpected page shape used to throw here, which left the
 				// previous document on screen as though nothing was clicked.

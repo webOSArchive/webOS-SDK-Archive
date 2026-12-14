@@ -289,6 +289,10 @@ function hashForLink( href ) {
 		// adjustPath leaves these alone, so they are still relative to the
 		// page that contains them.
 		path = resolvePath( currentPath, path );
+		if ( path === null ) {
+			// The link leaves the docs folder, as the Enyo API viewer does.
+			return null;
+		}
 	} else {
 		// Already root-relative: just tidy up "/" and "./" segments.
 		path = resolvePath( "", path );
@@ -316,6 +320,9 @@ function resolvePath( fromDoc, rel ) {
 			continue;
 		}
 		if ( s === ".." ) {
+			if ( !out.length ) {
+				return null;
+			}
 			out.pop();
 		} else {
 			out.push( s );

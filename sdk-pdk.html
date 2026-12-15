@@ -308,7 +308,8 @@ WantedBy=multi-user.target</pre>
                         <p class="nomargin"></p>Visit the <a href="/docs/docs.html#dev-guide/tools.html">Tools section of the SDK Documentation</a> for details on enabling Developer Mode, using the command line tools, and transfering files.</p>
                         <p class="nomargin"></p>Visit the <a href="/docs/docs.html#dev-guide.html">Developer Guide section</a> for help getting started. Sample apps were deployed to your computer during SDK installation, and can be found in the install path (eg: /opt/PalmSDK/Current/share).</p>
                         <p class="nomargin"></p>Review the <a href="/docs/docs.html#dev-guide.html">Reference section</a> to find details about specific widgets, apis and classes for the different frameworks (Mojo, Enyo, PDK).</p>
-                        <p class="nomargin"></p>To clear the Enyo cache that can make troubleshooting difficult, run this command from a device shell: luna-send -n 1 palm://com.palm.systemmanager/clearCache '{}'</p>
+                        <p class="nomargin"></p>To clear the Enyo cache that can make troubleshooting difficult, run this command from a device shell:</p>
+                        <pre>luna-send -n 1 palm://com.palm.systemmanager/clearCache '{}'</pre>
 
                     </p>
                     <div class="hr"></div>
